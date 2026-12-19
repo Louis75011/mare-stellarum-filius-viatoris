@@ -1,0 +1,16 @@
+{
+  "name": "Mare Stellarum : Filius Viatoris",
+  "short_name": "Mare Stellarum",
+  "description": "Jeu de fan : action-RPG en 2.5D, cinq mondes, un village et la mer des étoiles.",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "fullscreen",
+  "display_override": ["fullscreen", "standalone"],
+  "orientation": "any",
+  "background_color": "#080c18",
+  "theme_color": "#080c18",
+  "lang": "fr",
+  "icons": [
+    { "src": "icons/icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any maskable" }
+  ]
+}

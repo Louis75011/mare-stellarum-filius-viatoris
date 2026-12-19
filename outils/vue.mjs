@@ -1,0 +1,22 @@
+/* Visual check: screenshots of key scenes into .tmp/vue (not shipped). node outils/vue.mjs */
+import fs from "fs";
+import { startServer, launch, openPage, root } from "./base.mjs";
+const out = root + "/.tmp/vue"; fs.mkdirSync(out, { recursive: true });
+const { server, url } = await startServer();
+const browser = await launch();
+const { page, errors } = await openPage(browser, url, { query: "?nointro" });
+page.on("response", r => { if (r.status() >= 400) console.log("HTTP", r.status(), r.url()); });
+const wait = (ms) => page.waitForTimeout(ms);
+const shot = async (n) => { await wait(250); await page.locator("#jeu").screenshot({ path: out + "/" + n + ".png" }); };
+await wait(500); await shot("01_titre");
+await page.evaluate(() => Story.newGame()); await wait(1500); await shot("02_histoire");
+await page.evaluate(() => Story.begin()); await wait(800); for (let i=0;i<4;i++){await page.keyboard.press("Space"); await wait(150);} await shot("03_village");
+await page.keyboard.down("ArrowRight"); await wait(2500); await page.keyboard.up("ArrowRight"); await shot("04_village2");
+await page.keyboard.press("Tab"); await wait(300); await shot("05_menu");
+await page.keyboard.press("Backspace"); await wait(200);
+await page.evaluate(() => { G.carte="cratere"; World.load("cratere","depart"); }); await wait(800); await shot("06_donjon");
+await page.evaluate(() => { World.startBattle([{ sp: "limax_viridis" }, { sp: "lupus_minor" }], null); }); await wait(2200); await shot("07_combat");
+await page.evaluate(() => { Game.top.B.heroes[0].ard = 100; Game.top.B.heroes[1].ard = 100; }); await page.keyboard.press("KeyK"); await wait(250); await shot("08_tech");
+await page.evaluate(() => { Game.pop(); Game.flush(); World.startBattle([{ sp: "aper_cinereus" }], "aper_cinereus"); }); await wait(4200); await shot("09_boss");
+await browser.close(); server.close();
+console.log("erreurs :", JSON.stringify(errors.slice(0,5)));
