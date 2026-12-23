@@ -104,7 +104,7 @@ function CombatScene(B) {
             if (phase === 'fight') {
                 intro = Math.max(0, intro - dt);
                 // pad: Select opens the battle menu (Y is the swap button here)
-                let sel = false; try { const gp = navigator.getGamepads ? navigator.getGamepads()[0] : null; sel = !!(gp && gp.buttons[8] && gp.buttons[8].pressed); } catch (e) { sel = false; }
+                let sel = false; try { sel = Array.from(navigator.getGamepads ? navigator.getGamepads() : []).some(gp => gp && gp.connected && gp.buttons[8] && gp.buttons[8].pressed); } catch (e) { sel = false; }
                 if (sel && !s._selPrev) s.openMenu(); s._selPrev = sel;
                 const inputs = [Inp.player(0), opts.coop ? Inp.player(1) : null];
                 if (intro <= 0) Combat.step(B, dt * (slow > 0 ? 0.4 : 1), inputs);

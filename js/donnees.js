@@ -11,7 +11,7 @@ const MOTTO = 'Per aspera ad astra';
 const SAVE_KEY = 'arcade_mare_stellarum_save';
 const SOUND_KEY = 'arcade_mare_stellarum_son';
 const OPTS_KEY = 'arcade_mare_stellarum_opts';
-const GAME_VERSION = '1.0.0';
+const GAME_VERSION = '1.0.1';
 
 /* Difficulty: factors on the foes, deniers and healing of the inn. */
 const DIFFICULTES = {
@@ -218,7 +218,7 @@ const TEXTES = {
     ],
     finRester: [
         'Claudius referme le journal de son père et regarde le village. Il n’a pas besoin des étoiles pour savoir qui il est : ses amis, une forge, un banc devant l’église.',
-        'Il rapporte le sceau du voyageur sous le grand chêne. L’abbé Benoît bénit la tombe, et les cloches sonnent pour celui qui est enfin rentré, avec son fils.'
+        'Il rapporte le sceau du voyageur sous le grand chêne. L’abbé Benoît bénit la tombe, et les cloches sonnent pour celui qui est enfin rentré, avec son fils. Sub umbra alarum tuarum.'
     ],
     finPartir: [
         'Claudius monte à bord. Le vaisseau, réparé de ses mains et de celles de ses amis, s’arrache de la terre en tremblant, puis la mer des étoiles s’ouvre devant lui.',

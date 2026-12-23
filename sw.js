@@ -3,7 +3,7 @@
  * Local shell cached at install, the page asked from the network first (new version as soon as it exists), the rest served from the cache.
  * To force an update, change VERSION.
  */
-const VERSION = "v1.0.0";
+const VERSION = "v1.0.1";
 const SHELL = [
   "./",
   "index.html",

@@ -33,6 +33,7 @@ loadOpts();
 loadGame();
 
 Salle.init({
+        rotation: true,
     id: 'mare-stellarum-filius-viatoris',
     music: true,
     sfx: true,

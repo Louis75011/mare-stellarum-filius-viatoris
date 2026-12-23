@@ -1,0 +1,18 @@
+{
+  "depot": "mare-stellarum-filius-viatoris",
+  "titre": "Mare Stellarum : Filius Viatoris",
+  "simili": "Simili de Star Ocean: The First Departure R, en action-RPG 2,5D",
+  "url": "https://mare-stellarum-filius-viatoris.vercel.app",
+  "version": "1.0.1",
+  "versionDans": [
+    "js/donnees.js",
+    "sw.js"
+  ],
+  "communs": [
+    "js/socle.js",
+    "js/intro.js",
+    "js/tactile.js"
+  ],
+  "compilation": false,
+  "devise": "Per aspera ad astra"
+}
